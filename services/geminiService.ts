@@ -6,7 +6,7 @@ import { STYLYST_SYSTEM_PROMPT } from "../constants";
 const API_KEY_STORAGE_KEY = 'stylyst_gemini_api_key';
 
 // Hardcoded key for demo (can be regenerated after presentation)
-const DEMO_API_KEY = 'AIzaSyAjz01mWjhQu5uCg3ft41ZSc5867tXFZg8';
+const DEMO_API_KEY = 'AIzaSyDzAt6kLFNs3ArewyKtZIxsOHP-Zz17v8M';
 
 const getAiClient = () => {
   // Priority: 1. localStorage (user-entered), 2. Environment variable, 3. Demo key
@@ -196,7 +196,7 @@ export const getStylistRecommendations = async (
   try {
     // --- STAGE 2 & 3: RANKING & GENERATION ---
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-2.0-flash',
       contents: prompt,
       config: {
         systemInstruction: STYLYST_SYSTEM_PROMPT,
@@ -267,7 +267,7 @@ export const analyzeImageWithAnnotations = async (imageFile: File): Promise<Anno
   `;
 
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-2.0-flash',
     contents: {
       parts: [
         { inlineData: { mimeType: imageFile.type, data: base64Data } },
@@ -309,7 +309,7 @@ export const analyzeFashionImage = async (imageFile: File, promptText: string) =
   const base64Data = await fileToGenerativePart(imageFile);
 
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-2.0-flash',
     contents: {
       parts: [
         { inlineData: { mimeType: imageFile.type, data: base64Data } },
@@ -331,7 +331,7 @@ export const editFashionImage = async (imageFile: File, editPrompt: string): Pro
 
   try {
     const response = await ai.models.generateContent({
-      model: 'gemini-2.0-flash-exp',
+      model: 'gemini-2.0-flash',
       contents: {
         parts: [
           {
@@ -373,7 +373,7 @@ export const getFashionTrends = async (query: string) => {
   const ai = getAiClient();
 
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-2.0-flash',
     contents: `Answer this fashion query using the latest data: ${query}`,
     config: {
       tools: [{ googleSearch: {} }],
@@ -393,7 +393,7 @@ export const generateStylistSpeech = async (text: string): Promise<AudioBuffer> 
   const ai = getAiClient();
 
   const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash-preview-tts",
+    model: "gemini-2.0-flash",
     contents: [{ parts: [{ text: text }] }],
     config: {
       responseModalities: [Modality.AUDIO],
